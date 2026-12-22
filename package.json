@@ -1,28 +1,22 @@
 {
-	"name": "obsidian-sample-plugin",
-	"version": "1.0.0",
-	"description": "This is a sample plugin for Obsidian (https://obsidian.md)",
-	"main": "main.js",
+	"name": "adhdv2",
+	"version": "1.1.0",
+	"private": true,
+	"description": "Gamified to-do list: points for finished lines, habit streaks, and a score that stays the same on all your devices.",
+	"type": "module",
 	"scripts": {
 		"dev": "node esbuild.config.mjs",
-		"build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+		"build": "tsc --noEmit && node esbuild.config.mjs production",
+		"test": "vitest run",
 		"version": "node version-bump.mjs && git add manifest.json versions.json"
 	},
-	"keywords": [],
-	"author": "",
+	"author": "Tom",
 	"license": "MIT",
 	"devDependencies": {
-		"@types/howler": "^2.2.11",
-		"@types/node": "^16.11.6",
-		"@typescript-eslint/eslint-plugin": "5.29.0",
-		"@typescript-eslint/parser": "5.29.0",
-		"builtin-modules": "3.3.0",
-		"esbuild": "0.17.3",
-		"obsidian": "latest",
-		"tslib": "2.4.0",
-		"typescript": "4.7.4"
-	},
-	"dependencies": {
-		"howler": "^2.2.4"
+		"@types/node": "^22.20.8",
+		"esbuild": "^0.28.2",
+		"obsidian": "^1.16.0",
+		"typescript": "^5.9.3",
+		"vitest": "^5.1.2"
 	}
 }

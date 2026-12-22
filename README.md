@@ -1,2 +1,23 @@
 # ADHDv2
- 
+
+A gamified to-do list for Obsidian.
+
+- **Finish a line:** with the cursor in a line, click at its end, or use the command "Toggle line completion state". Do it again to undo it.
+- **Points:** each `#`, `!` and `?` in the line gives points, fewer the deeper it is indented. The values are in the settings.
+- **Habits:** `#habit` in a line counts a streak. Run "Reset habits for a new day and update streaks" once a day in the note.
+- **The Plan:** the compass icon or the command "Open The Plan" opens your list. On a phone, add the command to the toolbar under Settings > Toolbar.
+
+## How the score is stored
+
+Each device writes its own note in the folder `ADHD Score`, one line per change. The score is the sum of all these notes, so devices never overwrite each other. The folder has to be part of your sync.
+
+The first start takes over `CurrentScore` and `TotalScore` from the properties of The Plan. After that these properties are no longer used. **Update all devices before you go on collecting points.**
+
+## Development
+
+You need [Node.js](https://nodejs.org) 22 or newer.
+
+- `npm install` once.
+- `npm test` runs the tests, `npm run build` makes `main.js`.
+- `npm run dev` rebuilds on every change. Put the path of a **test vault** into a file named `.vault-path`, and it also copies the plugin there. With the Hot Reload plugin, Obsidian then reloads it by itself.
+- To release, raise the version with `npm version patch`, then push the tag. GitHub builds the release, and [BRAT](https://github.com/TfTHacker/obsidian42-brat) can install it on PC and phone.

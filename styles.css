@@ -1,8 +1,53 @@
-/*
+/* The score overlay */
+.adhd-overlay {
+	position: fixed;
+	top: 80%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 150%;
+	padding: 10px;
+	box-sizing: border-box;
+	text-align: center;
+	font-family: "Source Code Pro", monospace;
+	background-color: rgba(40, 40, 40, 0.9);
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	z-index: 9999;
+	pointer-events: none;
+}
+.adhd-delta, .adhd-score { display: inline-block; }
+.adhd-delta {
+	font-size: 40px;
+	line-height: 1.3;
+	color: rgb(0, 150, 255);
+	animation: adhd-from-left 2s, adhd-glitch 3s, adhd-flicker 2s;
+}
+.adhd-score {
+	font-size: 20px;
+	line-height: 1.3;
+	color: rgb(150, 150, 150);
+	animation: adhd-from-right 2s, adhd-glitch 3.2s, adhd-flicker 2.2s;
+}
+.adhd-loss .adhd-delta { color: rgb(255, 150, 0); }
+.adhd-common .adhd-delta { font-size: 70px; }
+.adhd-common .adhd-score { font-size: 30px; }
+.adhd-rare .adhd-delta { font-size: 100px; }
+.adhd-rare .adhd-score { font-size: 40px; }
 
-This CSS file will be included with your plugin, and
-available in the app when your plugin is enabled.
-
-If your plugin does not need CSS, delete this file.
-
-*/
+@keyframes adhd-glitch {
+	0%, 30%, 80%, 90.6%, 100% { font-family: "Source Code Pro", monospace; word-spacing: 0.4em; transform: none; opacity: 1; }
+	25%, 80.1%, 90.5% { font-family: "Unborn", sans-serif; word-spacing: 0.6em; transform: translate(15px, 1px) skewX(-5deg); opacity: 0.6; }
+}
+@keyframes adhd-flicker {
+	0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+	20%, 24%, 55% { opacity: 0.4; }
+	21%, 23% { opacity: 0.6; }
+	56% { opacity: 0.8; }
+}
+@keyframes adhd-from-left {
+	0% { transform: translateX(-100%); opacity: 0; }
+	20% { transform: translateX(0); opacity: 1; }
+}
+@keyframes adhd-from-right {
+	0% { transform: translateX(100%); opacity: 0; }
+	10% { transform: translateX(0); opacity: 1; }
+}
