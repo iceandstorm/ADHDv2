@@ -67,6 +67,7 @@ export default class ADHDPlugin extends Plugin {
 			this.addCommand({ id, name: "Reset current score", callback: () => this.resetScore("current") });
 		}
 		this.addCommand({ id: "SetTotalScorePropertytoZero", name: "Reset total score", callback: () => this.resetScore("total") });
+		this.addCommand({ id: "clean-up-score", name: "Clean up the score note of this device", callback: () => this.cleanUpScore() });
 		this.addCommand({
 			id: "ADHD_ToggleDebugMode",
 			name: "Toggle debug mode",
@@ -118,6 +119,13 @@ export default class ADHDPlugin extends Plugin {
 		const before = await this.score.score();
 		await this.score.reset(which);
 		new Notice(`${which === "current" ? "Current" : "Total"} score was: ${before[which]}`);
+	}
+
+	private async cleanUpScore() {
+		const removed = await this.score.cleanUp();
+		new Notice(removed > 0
+			? `Score note of this device cleaned up: ${removed} lines less. The score is the same.`
+			: "Nothing to clean up yet. The changes of the last 7 days always stay.");
 	}
 
 	private async resetHabits(editor: Editor, file: TFile | null) {

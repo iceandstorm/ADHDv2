@@ -27,7 +27,9 @@ export class FakeDevice {
 		read: async (file: TFile) => { await tick(); return this.files.get(file.path)?.text ?? ""; },
 		process: async (file: TFile, change: (text: string) => string) => {
 			await tick();
-			this.put(file.path, change(this.files.get(file.path)?.text ?? ""));
+			const text = change(this.files.get(file.path)?.text ?? "");
+			this.put(file.path, text);
+			return text;
 		},
 		create: async (path: string, text: string) => { await tick(); this.put(path, text); },
 		createFolder: async () => {},

@@ -11,6 +11,8 @@ A gamified to-do list for Obsidian.
 
 Each device writes its own note in the folder `ADHD Score`, one line per change. The score is the sum of all these notes, so devices never overwrite each other. The folder has to be part of your sync. It is hidden in the file explorer, which you can change in the settings.
 
+If the notes get long, run "Clean up the score note of this device". It puts all changes older than 7 days into one line and never changes the score. Run it on each device, because a device only ever touches its own note. All devices need version 1.2.0 or newer for this.
+
 The first start takes over `CurrentScore` and `TotalScore` from the properties of The Plan. After that these properties are no longer used. **Update all devices before you go on collecting points.**
 
 ## Development

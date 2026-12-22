@@ -1,7 +1,9 @@
 import { App, Component, normalizePath, Platform, TAbstractFile, TFile } from "obsidian";
-import { computeScore, Entry, formatEntry, mergeLogs, nextTime, parseLog, readOldScore, Score } from "./ledger";
+import { computeScore, Entry, formatEntry, mergeLogs, nextTime, parseLog, readOldScore, shortenLog, Score } from "./ledger";
 
 const DEVICE_KEY = "adhd-score-device";
+/** Longer than any device should go without syncing. */
+const KEEP = 7 * 24 * 60 * 60 * 1000;
 const HEADER = `This note is written by the ADHDv2 plugin on one device. Each line is one change of the score, and the score is the sum of all notes in this folder. Please don't edit or delete it.\n\n`;
 
 const randomId = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => b.toString(36).padStart(2, "0")).join("");
@@ -70,6 +72,28 @@ export class ScoreStore extends Component {
 		});
 	}
 
+	/**
+	 * Shortens the log of this device only. Rewriting the log of another device could undo
+	 * what that device has written in the meantime. Returns how many lines went away.
+	 */
+	cleanUp(keep = KEEP): Promise<number> {
+		return this.enqueue(async () => {
+			const path = this.ownPath();
+			const file = this.app.vault.getAbstractFileByPath(path);
+			if (!(file instanceof TFile)) return 0;
+			let removed = 0;
+			const text = await this.app.vault.process(file, (before) => {
+				const own = parseLog(before);
+				const all = mergeLogs(new Map(this.logs).set(path, own));
+				const short = shortenLog(own, all, Date.now() - keep, randomId());
+				removed = own.length - short.length;
+				return removed > 0 ? HEADER + short.map((e) => formatEntry(e) + "\n").join("") : before;
+			});
+			this.logs.set(path, parseLog(text));
+			return removed;
+		});
+	}
+
 	private append(make: (time: number) => Entry): Promise<Score> {
 		return this.enqueue(async () => {
 			await this.write(make(nextTime(this.entries(), Date.now())));
@@ -87,7 +111,7 @@ export class ScoreStore extends Component {
 	}
 
 	private entries(): Entry[] {
-		return mergeLogs(this.logs.values());
+		return mergeLogs(this.logs);
 	}
 
 	private root(): string {
