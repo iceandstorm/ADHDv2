@@ -5,6 +5,7 @@ import type ADHDPlugin from "./main";
 export interface ADHDSettings {
 	NotePath: string;
 	ScoreFolder: string;
+	HideScoreFolder: boolean;
 	SharpPointValue: number;
 	ExclemationmarkPointValue: number;
 	QuestionmarkPointValue: number;
@@ -14,6 +15,7 @@ export interface ADHDSettings {
 export const DEFAULT_SETTINGS: ADHDSettings = {
 	NotePath: "The Plan.md",
 	ScoreFolder: "ADHD Score",
+	HideScoreFolder: true,
 	SharpPointValue: 5,
 	ExclemationmarkPointValue: 3,
 	QuestionmarkPointValue: 3,
@@ -51,6 +53,14 @@ export class ADHDSettingTab extends PluginSettingTab {
 					await this.plugin.score.reload();
 				});
 			});
+
+		new Setting(this.containerEl)
+			.setName("Hide the score folder")
+			.setDesc("Leaves it out of the file explorer. The notes are still there and still sync.")
+			.addToggle((toggle) => toggle.setValue(this.plugin.settings.HideScoreFolder).onChange(async (value) => {
+				this.plugin.settings.HideScoreFolder = value;
+				await this.plugin.saveSettings();
+			}));
 	}
 
 	private points(key: "SharpPointValue" | "ExclemationmarkPointValue" | "QuestionmarkPointValue", name: string) {

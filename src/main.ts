@@ -1,4 +1,5 @@
 import { Editor, MarkdownView, normalizePath, Notice, Platform, Plugin, TFile } from "obsidian";
+import { hideFolderCss } from "./score/hideFolder";
 import type { Score } from "./score/ledger";
 import { showScoreOverlay } from "./score/overlay";
 import { ScoreStore } from "./score/store";
@@ -9,6 +10,7 @@ export default class ADHDPlugin extends Plugin {
 	settings: ADHDSettings;
 	score: ScoreStore;
 	private debugMode = false;
+	private hideStyle: HTMLStyleElement;
 	private lastClick: { path: string; line: number } | null = null;
 
 	async onload() {
@@ -23,12 +25,22 @@ export default class ADHDPlugin extends Plugin {
 			(score) => statusBar?.setText(`Score ${score.current} / ${score.total}`)
 		));
 
+		this.hideStyle = document.head.createEl("style");
+		this.register(() => this.hideStyle.remove());
+		this.applyHiding();
+
 		this.registerPlan();
 		this.registerTasks();
 	}
 
 	async saveSettings() {
 		await this.saveData(this.settings);
+		this.applyHiding();
+	}
+
+	/** A style of its own and not styles.css, because the folder can be changed in the settings. */
+	private applyHiding() {
+		this.hideStyle.textContent = this.settings.HideScoreFolder ? hideFolderCss(normalizePath(this.settings.ScoreFolder)) : "";
 	}
 
 	private registerPlan() {
